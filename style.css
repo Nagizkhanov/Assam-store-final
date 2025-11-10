@@ -378,3 +378,168 @@ body {
 .search-modern { margin:32px auto 0 auto; width:350px; border-radius:18px; box-shadow:0 2px 19px #00A9E048; }
 
 
+.weather-btn {
+  background: linear-gradient(90deg,#6654ff 0%,#73e6e0 100%);
+  color: #fff;
+  font-size: 1.13em;
+  font-weight: 600;
+  border: none;
+  border-radius: 13px;
+  box-shadow: 0 4px 18px #6654ff14;
+  padding: 13px 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background .18s, box-shadow .16s, transform .16s;
+}
+.weather-btn:hover {
+  background: linear-gradient(90deg,#73e6e0 0%,#6654ff 100%);
+  box-shadow: 0 8px 32px #73e6e022;
+  transform: scale(1.06);
+}
+.weather-card {
+  background: #fff;
+  color: #222;
+  border-radius: 16px;
+  box-shadow:0 5px 24px #6654ff1a;
+  padding:18px 32px;
+  position: absolute;
+  left:50px; top:22px;
+  z-index:999;
+  min-width: 200px;
+  font-weight:500;
+  display: none;
+  animation: fadeCard 0.5s;
+}
+.weather-card.visible { display: block; }
+@keyframes fadeCard {
+  from { opacity:0; transform:scale(0.89);}
+  to { opacity:1; transform:scale(1);}
+}
+.dark-theme .member,
+.dark-theme .about-shop {
+  background: #22223b !important;
+  color: #fff !important;
+  border: 1.5px solid #6654ff11;
+}
+
+.dark-theme .about-title,
+.dark-theme .member h3,
+.dark-theme .member p,
+.dark-theme .about-shop h3,
+.dark-theme .about-shop ul,
+.dark-theme .about-shop {
+  color: #fff !important;
+}
+
+.dark-theme .member img {
+  box-shadow: 0 2px 13px #6654ff44;
+}
+.dark-theme .product-card.modern,
+.dark-theme .product-card.modern * {
+  color: #fff !important;
+}
+
+.dark-theme .product-card.modern {
+  background: #22223b !important;
+  border-color: #6654ff22 !important;
+}
+
+.dark-theme .price,
+.dark-theme .old-price {
+  color: #00e2c8 !important;
+}
+
+.dark-theme .buy-btn,
+.dark-theme .info-btn {
+  color: #fff !important;
+  background: linear-gradient(90deg,#6654ff 0%,#73e6e0 100%) !important;
+}
+
+/* Повысить контраст для звезд рейтинга */
+.dark-theme .star {
+  color: #fbc531 !important;
+}
+
+/* Если есть hover или active — оставить светлый текст */
+.dark-theme .buy-btn:hover,
+.dark-theme .info-btn:hover {
+  background: linear-gradient(90deg,#73e6e0 0%,#6654ff 100%) !important;
+}
+/* Навигационное меню (navbar) */
+.dark-theme .navbar,
+.dark-theme .navbar-nav,
+.dark-theme .nav-link,
+.dark-theme .navbar-brand {
+  background: #22223b !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.dark-theme .nav-link,
+.dark-theme .navbar-brand {
+  color: #fff !important;
+  font-weight: 600;
+  transition: color .15s;
+}
+
+.dark-theme .nav-link.active,
+.dark-theme .nav-link:focus, 
+.dark-theme .nav-link:hover {
+  color: #73e6e0 !important;
+  background: #232244 !important;
+  border-radius: 8px;
+}
+
+.dark-theme .navbar-toggler,
+.dark-theme .navbar-toggler-icon {
+  filter: invert(1);
+}
+.dark-theme h1, 
+.dark-theme h2, 
+.dark-theme h3, 
+.dark-theme h4, 
+.dark-theme h5, 
+.dark-theme h6, 
+.dark-theme p, 
+.dark-theme label, 
+.dark-theme .section, 
+.dark-theme .about-title {
+  color: #fff !important;
+  background: transparent !important;
+}
+.dark-theme .buy-btn, 
+.dark-theme .info-btn, 
+.dark-theme .btn, 
+.dark-theme .send-button {
+  background: linear-gradient(90deg,#6654ff 0%,#73e6e0 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 2px 8px #6654ff33;
+}
+
+.dark-theme .buy-btn:hover, 
+.dark-theme .info-btn:hover, 
+.dark-theme .btn:hover {
+  background: linear-gradient(90deg,#73e6e0 0%,#6654ff 100%) !important;
+  color: #fff !important;
+}
+.weather-action-btn {
+  background: linear-gradient(90deg,#6654ff 0%,#73e6e0 100%);
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1.1em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px #6654ff33;
+  transition: background .22s, transform .19s;
+}
+.weather-action-btn:hover {
+  background: linear-gradient(90deg, #73e6e0 0%, #6654ff 100%);
+  transform: scale(1.05);
+}
+.dark-theme .weather-action-btn {
+  background: linear-gradient(90deg,#23223b 0%,#6654ff 100%);
+  color: #fff;
+}

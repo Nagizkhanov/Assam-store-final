@@ -216,3 +216,66 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+// При загрузке страницы
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark-theme');
+}
+
+// При клике на кнопку темы
+var themeBtn = document.getElementById("theme-toggle");
+if (themeBtn) themeBtn.onclick = () => {
+  document.body.classList.toggle("dark-theme");
+  localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+};
+// апи
+fetch('https://api.open-meteo.com/v1/forecast?latitude=51.17&longitude=71.43&current_weather=true')
+.then(r => r.json())
+.then(data => {
+  document.getElementById('api-weather').textContent =
+    `Погода в Астане: ${data.current_weather.temperature}°C`;
+});
+// погода
+document.addEventListener('DOMContentLoaded', function() {
+  const btn = document.getElementById('weather-btn');
+  if (!btn) return;
+
+  btn.onclick = function(e) {
+    e.preventDefault();
+
+    // Удалить старую карточку если есть
+    const prev = btn.parentNode.querySelector('.weather-popover');
+    if(prev) prev.remove();
+
+    // Показать загрузку
+    let card = document.createElement('div');
+    card.className = 'weather-popover';
+    card.innerHTML = 'Загрузка...';
+    btn.parentNode.appendChild(card);
+
+    // Запрос к Open-Meteo
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=51.1694&longitude=71.4491&current_weather=true&hourly=cloudcover')
+      .then(r => r.json())
+      .then(data => {
+        const curr = data.current_weather;
+        let cloud = data.hourly && data.hourly.cloudcover ? data.hourly.cloudcover[0] : 0;
+        let clouds = (cloud > 80) ? "пасмурно" : (cloud > 50) ? "облачно" : (cloud > 20) ? "переменная облачность" : "ясно";
+        card.innerHTML = `
+          <b>Астана</b><br>
+          Температура: ${curr.temperature}&deg;C<br>
+          Ветер: ${curr.windspeed} м/с<br>
+          Облачность: ${clouds}
+        `;
+      })
+      .catch(() => {
+        card.innerHTML = "Ошибка запроса погоды!";
+      });
+
+    // Клик вне карточки — скрыть
+    document.addEventListener('mousedown', function hideWeatherPopup(ev) {
+      if (!card.contains(ev.target) && ev.target !== btn) {
+        card.remove();
+        document.removeEventListener('mousedown', hideWeatherPopup);
+      }
+    });
+  };
+});
